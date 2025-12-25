@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JobConnect</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", "Segoe UI", sans-serif;
+      background: #f5f7fb;
+      color: #222;
+    }
+
+    /* ===== WHITE HEADER ===== */
+    nav {
+      height: 66px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 32px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .logo img {
+      height: 46px;
+      width: 140px;
+      object-fit: contain;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 14px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      padding: 9px 20px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      transition: all 0.25s ease;
+    }
+
+    .login-btn {
+      background: transparent;
+      color: #2563eb;
+      border: 2px solid #2563eb;
+    }
+
+    .login-btn:hover {
+      background: #2563eb;
+      color: #ffffff;
+    }
+
+    .signup-btn {
+      background: #2563eb;
+      color: #ffffff;
+      border: none;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25);
+    }
+
+    .signup-btn:hover {
+      background: #1d4ed8;
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px rgba(37, 99, 235, 0.35);
+    }
+
+    /* ===== SPACING AFTER HEADER ===== */
+    .page-gap {
+      height: 40px;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      background: linear-gradient(
+          rgba(15, 23, 42, 0.75),
+          rgba(15, 23, 42, 0.75)
+        ),
+        url("/images/jobportal1.jpg") center/cover no-repeat;
+      padding: 110px 20px;
+      text-align: center;
+      color: #fff;
+    }
+
+    .hero h1 {
+      font-size: 52px;
+      margin: 0;
+      font-weight: 700;
+    }
+
+    .hero p {
+      margin-top: 16px;
+      font-size: 20px;
+      max-width: 720px;
+      margin-left: auto;
+      margin-right: auto;
+      opacity: 0.95;
+    }
+
+    /* ===== QUOTE ===== */
+    .quote-section {
+      margin: 60px auto;
+      max-width: 820px;
+      text-align: center;
+      font-size: 20px;
+      font-style: italic;
+      color: #334155;
+      padding: 0 20px;
+    }
+
+    .quote-author {
+      margin-top: 12px;
+      font-style: normal;
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    /* ===== ROLE SECTION ===== */
+    .roles {
+      display: flex;
+      gap: 30px;
+      justify-content: center;
+      padding: 40px 20px;
+      flex-wrap: wrap;
+    }
+
+    .role-box {
+      background: #ffffff;
+      width: 360px;
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    .role-box h2 {
+      margin-top: 0;
+      color: #0f172a;
+      font-size: 24px;
+    }
+
+    .role-box ul {
+      padding-left: 20px;
+      margin: 16px 0 0;
+    }
+
+    .role-box li {
+      margin-bottom: 10px;
+      color: #475569;
+      font-size: 15px;
+    }
+
+    /* ===== STATS SECTION ===== */
+    .stats {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 70px 20px;
+      margin-top: 60px;
+    }
+
+    .stats-container {
+      max-width: 1000px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 30px;
+      text-align: center;
+    }
+
+    .stat h3 {
+      font-size: 36px;
+      margin: 0;
+      color: #38bdf8;
+    }
+
+    .stat p {
+      margin-top: 8px;
+      font-size: 15px;
+      color: #cbd5f5;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 36px;
+      }
+
+      .hero p {
+        font-size: 17px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <span class="logo">
+      <img src="/images/career.png" alt="JobConnect Logo" />
+    </span>
+
+    <div class="nav-links">
+      <a href="/login" class="login-btn">Login</a>
+      <a href="/signup" class="signup-btn">Sign Up</a>
+    </div>
+  </nav>
+
+  <div class="page-gap"></div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h1>Build Your Career with Confidence</h1>
+    <p>
+      Discover meaningful job opportunities, connect with trusted employers,
+      and take the next step toward a future you deserve.
+    </p>
+  </section>
+
+  <!-- QUOTE -->
+  <div class="quote-section">
+    “Choose a job you are passionate about, and it becomes a foundation for
+    lifelong growth and purpose.”
+    <div class="quote-author">— Career Wisdom</div>
+  </div>
+
+  <!-- ROLES -->
+  <section class="roles">
+    <div class="role-box">
+      <h2>For Job Seekers</h2>
+      <ul>
+        <li>Create a professional career profile</li>
+        <li>Search and apply for relevant jobs</li>
+        <li>Track application status in real time</li>
+        <li>Connect directly with employers</li>
+      </ul>
+    </div>
+
+    <div class="role-box">
+      <h2>For Employers</h2>
+      <ul>
+        <li>Post job openings easily</li>
+        <li>View and manage applications</li>
+        <li>Shortlist candidates faster</li>
+        <li>Hire talent that fits your needs</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats">
+    <div class="stats-container">
+      <div class="stat">
+        <h3>10,000+</h3>
+        <p>Jobs Posted</p>
+      </div>
+      <div class="stat">
+        <h3>5,000+</h3>
+        <p>Candidates Hired</p>
+      </div>
+      <div class="stat">
+        <h3>1,200+</h3>
+        <p>Registered Companies</p>
+      </div>
+      <div class="stat">
+        <h3>98%</h3>
+        <p>User Satisfaction</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- JS (UNCHANGED LOGIC) -->
+  <script>
+    function openModal(id) {
+      document.getElementById(id).style.display = "flex";
+    }
+    function closeModal(id) {
+      document.getElementById(id).style.display = "none";
+    }
+    window.onclick = function (e) {
+      if (e.target.classList.contains("modal")) {
+        e.target.style.display = "none";
+      }
+    };
+  </script>
+
+</body>
+</html>

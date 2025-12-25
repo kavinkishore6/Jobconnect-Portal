@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Employer Dashboard | JobConnect</title>
+
+    <!-- Bootstrap -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        color: #333;
+        background: 
+          linear-gradient(
+            rgba(246, 248, 251, 0.92),
+            rgba(246, 248, 251, 0.92)
+          ),
+          url("/images/employerdashboard.png") no-repeat center center fixed;
+        background-size: cover;
+      }
+
+      .navbar {
+        background: #ffffff;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+      }
+
+      .navbar-brand {
+        font-weight: 700;
+        color: #0d6efd !important;
+      }
+
+      .home-btn {
+        background: #eef3ff;
+        color: #0d6efd;
+        border: none;
+        margin-right: 10px;
+      }
+
+      .logout-btn {
+        background: #ffecec;
+        color: #dc3545;
+        border: none;
+      }
+
+      .welcome-container h3 {
+        font-weight: 600;
+        margin-bottom: 30px;
+      }
+
+      .dashboard-container {
+        max-width: 1200px;
+        margin: auto;
+        padding: 0 15px 40px;
+      }
+
+      .card {
+        border: none;
+        border-radius: 16px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+        height: 100%;
+      }
+
+      .card h3 {
+        font-size: 20px;
+        font-weight: 600;
+        margin-bottom: 20px;
+        color: #0d6efd;
+      }
+
+      .form-label {
+        font-weight: 500;
+      }
+
+      .btn-success {
+        background: #0d6efd;
+        border: none;
+      }
+
+      .btn-success:hover {
+        background: #0b5ed7;
+      }
+
+      .btn-warning {
+        background: #fff3cd;
+        border: none;
+        color: #856404;
+      }
+
+      .btn-danger {
+        background: #fde2e2;
+        border: none;
+        color: #b02a37;
+      }
+
+      .scrollable {
+        max-height: 350px;
+        overflow-y: auto;
+      }
+
+      .job-item,
+      .application-item {
+        background: #f9fafc;
+        border-radius: 12px;
+        padding: 15px;
+        margin-bottom: 15px;
+        border-left: 4px solid #0d6efd;
+      }
+
+      .job-item h5,
+      .application-item h5 {
+        font-weight: 600;
+        margin-bottom: 10px;
+      }
+
+      select.form-select-sm {
+        font-size: 14px;
+      }
+
+      .alert {
+        border-radius: 12px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg mb-4">
+      <div class="container-fluid">
+        <span class="navbar-brand">Employer Dashboard</span>
+
+        <div class="d-flex">
+
+          <form th:action="@{/logout}" method="post">
+            <button type="submit" class="btn logout-btn">Logout</button>
+          </form>
+        </div>
+      </div>
+    </nav>
+
+    <!-- WELCOME -->
+    <div class="welcome-container text-center">
+      <h3>👋 Welcome, <span th:text="${userName}">Employer</span></h3>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div class="dashboard-container">
+      <div class="row g-4">
+
+        <!-- POST JOB -->
+        <div class="col-md-4">
+          <div class="card p-4">
+            <h3>Post New Job</h3>
+            <form id="addJobForm">
+              <div class="mb-3">
+                <label class="form-label">Job Title</label>
+                <input type="text" id="jobTitle" class="form-control" required />
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Description</label>
+                <textarea id="jobDescription" class="form-control" rows="3" required></textarea>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Location</label>
+                <input type="text" id="jobLocation" class="form-control" required />
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Salary (₹)</label>
+                <input type="number" id="jobSalary" class="form-control" required />
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Deadline</label>
+                <input type="date" id="jobDeadline" class="form-control" required />
+              </div>
+
+              <input type="hidden" id="employerId" th:value="${employerId}" />
+              <button class="btn btn-success w-100">Post Job</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- MY JOBS -->
+        <div class="col-md-4">
+          <div class="card p-4">
+            <h3>My Jobs</h3>
+            <div class="scrollable">
+              <div th:each="job : ${jobs}" class="job-item">
+                <h5 th:text="${job.title}"></h5>
+                <p><strong>Location:</strong> <span th:text="${job.location}"></span></p>
+                <p th:text="${job.description}"></p>
+                <p><strong>Salary:</strong> ₹<span th:text="${job.salary}"></span></p>
+                <p><strong>Deadline:</strong> <span th:text="${job.deadline}"></span></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- APPLICATIONS -->
+        <div class="col-md-4">
+          <div class="card p-4">
+            <h3>Applications</h3>
+            <div class="scrollable">
+
+              <div th:if="${applications.isEmpty()}">No applications yet.</div>
+
+              <div th:each="app : ${applications}" class="application-item">
+                <h5 th:text="${app.jobTitle}"></h5>
+
+                <p><strong>Applicant:</strong> <span th:text="${app.applicantName}"></span></p>
+                <p><strong>Email:</strong> <span th:text="${app.applicantEmail}"></span></p>
+                <p><strong>Phone:</strong> <span th:text="${app.applicantPhone}"></span></p>
+
+                <form th:action="@{/employer/application-status}" method="post">
+                  <input type="hidden" name="applicationId" th:value="${app.id}" />
+
+                  <!-- ✅ FIXED STATUS DROPDOWN -->
+                  <select name="status" class="form-select form-select-sm mb-2">
+                    <option value="Applied"
+                            th:selected="${app.status == 'Applied'}">
+                      Applied
+                    </option>
+
+                    <option value="Rejected"
+                            th:selected="${app.status == 'Rejected'}">
+                      Rejected
+                    </option>
+
+                    <option value="Interview"
+                            th:selected="${app.status == 'Interview'}">
+                      Move to Interview
+                    </option>
+                  </select>
+
+                  <button class="btn btn-success btn-sm w-100">
+                    Update Status
+                  </button>
+                </form>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <script src="/js/employer.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
